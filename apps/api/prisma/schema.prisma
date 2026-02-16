@@ -1,0 +1,91 @@
+// Prisma schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  USER
+}
+
+enum InvoiceStatus {
+  DRAFT
+  ISSUED
+  CANCELLED
+}
+
+model Company {
+  id              String     @id @default(uuid())
+  name            String
+  ruc             String     @unique
+  sifenConfigJson Json?      @map("sifen_config_json")
+  createdAt       DateTime   @default(now()) @map("created_at")
+  users           User[]
+  invoices        Invoice[]
+  auditLogs       AuditLog[]
+
+  @@map("companies")
+}
+
+model User {
+  id           String   @id @default(uuid())
+  companyId    String   @map("company_id")
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  role         UserRole
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  company Company @relation(fields: [companyId], references: [id])
+
+  @@map("users")
+}
+
+model Invoice {
+  id           String        @id @default(uuid())
+  companyId    String        @map("company_id")
+  status       InvoiceStatus
+  cdc          String?
+  customerName String        @map("customer_name")
+  customerDoc  String        @map("customer_doc")
+  totalAmount  Decimal       @map("total_amount") @db.Decimal(14, 2)
+  currency     String
+  xmlPath      String?       @map("xml_path")
+  pdfPath      String?       @map("pdf_path")
+  createdAt    DateTime      @default(now()) @map("created_at")
+
+  company Company      @relation(fields: [companyId], references: [id])
+  items   InvoiceItem[]
+
+  @@map("invoices")
+}
+
+model InvoiceItem {
+  id          String   @id @default(uuid())
+  invoiceId   String   @map("invoice_id")
+  description String
+  qty         Int
+  unitPrice   Decimal  @map("unit_price") @db.Decimal(14, 2)
+  total       Decimal  @db.Decimal(14, 2)
+
+  invoice Invoice @relation(fields: [invoiceId], references: [id])
+
+  @@map("invoice_items")
+}
+
+model AuditLog {
+  id          String   @id @default(uuid())
+  companyId   String   @map("company_id")
+  type        String
+  payloadJson Json     @map("payload_json")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  company Company @relation(fields: [companyId], references: [id])
+
+  @@map("audit_logs")
+}

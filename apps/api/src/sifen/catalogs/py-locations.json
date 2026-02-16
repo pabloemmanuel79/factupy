@@ -1,0 +1,16 @@
+{
+  "default": {
+    "departamento": {
+      "id": 1,
+      "descripcion": "CAPITAL"
+    },
+    "distrito": {
+      "id": 1,
+      "descripcion": "ASUNCION (DISTRITO)"
+    },
+    "ciudad": {
+      "id": 1,
+      "descripcion": "ASUNCION (DISTRITO)"
+    }
+  }
+}

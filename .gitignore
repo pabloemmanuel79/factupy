@@ -1,0 +1,15 @@
+node_modules
+.next
+dist
+coverage
+.turbo
+.claude
+.env
+.env.*
+!.env.example
+cookies.txt
+nul
+apps/api/whatsapp-auth/
+apps/api/storage/pdf/
+apps/api/storage/xml/*
+!apps/api/storage/xml/.gitkeep

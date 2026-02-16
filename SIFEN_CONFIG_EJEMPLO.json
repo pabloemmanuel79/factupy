@@ -1,0 +1,150 @@
+{
+  "params": {
+    "establecimientos": [
+      {
+        "codigo": "001",
+        "denominacion": "Casa Matriz",
+        "direccion": "Avda. Eusebio Ayala",
+        "numeroCasa": "1234",
+        "departamento": 11,
+        "departamentoDescripcion": "CENTRAL",
+        "distrito": 1,
+        "distritoDescripcion": "ASUNCION",
+        "telefono": "021-123456",
+        "email": "facturacion@empresa.com.py",
+        "puntoExpedicion": "001"
+      }
+    ],
+    "contribuyente": {
+      "ruc": "80012345-6",
+      "razonSocial": "EMPRESA DEMO S.A.",
+      "nombreFantasia": "EMPRESA DEMO",
+      "actividadEconomica": [
+        {
+          "codigo": "471120",
+          "descripcion": "Venta al por menor en comercios no especializados"
+        }
+      ],
+      "email": "facturacion@empresa.com.py",
+      "telefono": "021-123456"
+    },
+    "timbrado": {
+      "numero": "12345678",
+      "establecimiento": "001",
+      "punto": "001",
+      "tipo": "1",
+      "fecha": "2024-01-01",
+      "numeroInicio": "001-001-0000001",
+      "numeroFin": "001-001-9999999"
+    },
+    "fecha": "2024-01-01"
+  },
+  "data": {
+    "tipoDocumento": 1,
+    "tipoImpuesto": 1,
+    "moneda": "PYG",
+    "condicionAnticipo": 1,
+    "cliente": {
+      "contribuyente": false,
+      "ruc": "",
+      "razonSocial": "",
+      "nombreFantasia": "",
+      "tipoOperacion": 1,
+      "documentoTipo": 1,
+      "documentoNumero": "1234567",
+      "nombre": "Cliente Demo",
+      "direccion": "Asunción",
+      "numeroCasa": "123",
+      "departamento": 11,
+      "departamentoDescripcion": "CENTRAL",
+      "distrito": 1,
+      "distritoDescripcion": "ASUNCION",
+      "ciudad": 1,
+      "ciudadDescripcion": "ASUNCION",
+      "pais": "PRY",
+      "paisDescripcion": "Paraguay",
+      "telefono": "0981123456",
+      "celular": "0981123456",
+      "email": "cliente@ejemplo.com"
+    },
+    "factura": {
+      "presencia": 1,
+      "fechaEnvio": null,
+      "moneda": "PYG",
+      "items": [
+        {
+          "codigo": "001",
+          "descripcion": "Producto Demo",
+          "observacion": "",
+          "ncm": "",
+          "unidadMedida": 77,
+          "cantidad": 1,
+          "precioUnitario": 100000,
+          "cambio": 1,
+          "descuento": 0,
+          "anticipo": 0,
+          "pais": "PRY",
+          "paisDescripcion": "Paraguay",
+          "tolerancia": 0,
+          "toleranciaCantidad": 0,
+          "toleranciaPorcentaje": 0,
+          "ivaTipo": 1,
+          "ivaBase": 100000,
+          "iva": 10,
+          "lote": "",
+          "vencimiento": "",
+          "numeroSerie": "",
+          "numeroPedido": "",
+          "numeroSeguimiento": ""
+        }
+      ]
+    },
+    "condicion": {
+      "tipo": 1,
+      "entregas": [
+        {
+          "tipo": 1,
+          "monto": "110000",
+          "moneda": "PYG",
+          "cambio": 1
+        }
+      ],
+      "credito": null
+    },
+    "items": [
+      {
+        "codigo": "001",
+        "descripcion": "Producto Demo",
+        "observacion": "",
+        "ncm": "",
+        "unidadMedida": 77,
+        "cantidad": 1,
+        "precioUnitario": 100000,
+        "cambio": 1,
+        "descuento": 0,
+        "anticipo": 0,
+        "pais": "PRY",
+        "paisDescripcion": "Paraguay",
+        "tolerancia": 0,
+        "toleranciaCantidad": 0,
+        "toleranciaPorcentaje": 0,
+        "ivaTipo": 1,
+        "ivaBase": 100000,
+        "iva": 10,
+        "lote": "",
+        "vencimiento": "",
+        "numeroSerie": "",
+        "numeroPedido": "",
+        "numeroSeguimiento": ""
+      }
+    ]
+  },
+  "options": {
+    "ublVersion": "2.1",
+    "signatureFormat": "XADES-BES",
+    "certificatePath": "./certificados/certificado.p12",
+    "certificatePassword": "password123",
+    "testMode": true,
+    "sifenUrl": "https://sifen-test.set.gov.py/de/ws/sync/recibe.wsdl"
+  }
+}
